@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeCheck ✨ | Rate My Vibe</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <main class="container">
+        <header class="header">
+            <h1 class="logo">VibeCheck</h1>
+            <p class="tagline">✨ rate my aesthetic ✨</p>
+        </header>
+
+        <section class="input-section" id="inputSection">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="text">💭 Describe</button>
+                <button class="tab-btn" data-tab="photo">📸 Upload Photo</button>
+            </div>
+
+            <div class="tab-content active" id="textTab">
+                <div class="input-group">
+                    <textarea 
+                        id="vibeInput" 
+                        placeholder="Describe your outfit, room, or aesthetic... 
+
+Examples:
+• Oversized thrifted sweater + doc martens + iced coffee
+• My bedroom: plants everywhere, fairy lights, vintage posters
+• Cottagecore picnic with a book and strawberries"
+                        rows="5"
+                    ></textarea>
+                </div>
+            </div>
+
+            <div class="tab-content" id="photoTab">
+                <div class="upload-zone" id="uploadZone">
+                    <div class="upload-icon">📷</div>
+                    <p class="upload-text">Drop a photo or click to upload</p>
+                    <p class="upload-hint">(Visual analysis coming soon!)</p>
+                    <input type="file" id="photoInput" accept="image/*" hidden>
+                </div>
+                <div class="photo-preview" id="photoPreview"></div>
+            </div>
+
+            <button class="analyze-btn" id="analyzeBtn">
+                <span class="btn-text">Check My Vibe ✨</span>
+                <span class="btn-loading" hidden>Analyzing...</span>
+            </button>
+        </section>
+
+        <section class="result-section" id="resultSection" hidden>
+            <div class="result-card">
+                <div class="vibe-score-container">
+                    <div class="vibe-score" id="vibeScore">0</div>
+                    <div class="score-label">VIBE SCORE</div>
+                </div>
+                
+                <div class="vibe-category" id="vibeCategory">
+                    <span class="category-emoji" id="categoryEmoji">✨</span>
+                    <span class="category-name" id="categoryName">Loading...</span>
+                </div>
+
+                <div class="vibe-comment" id="vibeComment">
+                    <p class="comment-text"></p>
+                </div>
+
+                <div class="vibe-tags" id="vibeTags"></div>
+
+                <div class="result-actions">
+                    <button class="action-btn share-btn" id="shareBtn">
+                        📤 Share My Vibe
+                    </button>
+                    <button class="action-btn retry-btn" id="retryBtn">
+                        🔄 Check Another
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories-section">
+            <h2>Vibe Categories</h2>
+            <div class="category-grid">
+                <div class="category-item" data-cat="cozy">
+                    <span class="cat-emoji">🕯️</span>
+                    <span class="cat-name">Cozy</span>
+                </div>
+                <div class="category-item" data-cat="edgy">
+                    <span class="cat-emoji">⛓️</span>
+                    <span class="cat-name">Edgy</span>
+                </div>
+                <div class="category-item" data-cat="minimal">
+                    <span class="cat-emoji">⚪</span>
+                    <span class="cat-name">Minimal</span>
+                </div>
+                <div class="category-item" data-cat="maximal">
+                    <span class="cat-emoji">🌈</span>
+                    <span class="cat-name">Maximal</span>
+                </div>
+                <div class="category-item" data-cat="y2k">
+                    <span class="cat-emoji">💿</span>
+                    <span class="cat-name">Y2K</span>
+                </div>
+                <div class="category-item" data-cat="cottagecore">
+                    <span class="cat-emoji">🌸</span>
+                    <span class="cat-name">Cottagecore</span>
+                </div>
+                <div class="category-item" data-cat="dark-academia">
+                    <span class="cat-emoji">📚</span>
+                    <span class="cat-name">Dark Academia</span>
+                </div>
+                <div class="category-item" data-cat="soft-girl">
+                    <span class="cat-emoji">🎀</span>
+                    <span class="cat-name">Soft Girl</span>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Made with 💜 for the vibes</p>
+        </footer>
+    </main>
+
+    <div class="toast" id="toast" hidden></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
